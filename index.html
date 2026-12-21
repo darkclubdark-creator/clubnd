@@ -1,1 +1,53 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Club ND - Cuadros</title><style>body{margin:0;background:#0d0615;color:#ecc66e;font-family:Georgia,serif;text-align:center}h1{margin:24px 0 4px;letter-spacing:3px}p{color:#c9a8e8;margin:0 12px 18px}h2{margin:26px 0 8px;color:#d9a7ff;font-size:20px}.g{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:0 12px}.c{width:140px;border:2px solid #d6ac54;border-radius:10px;background:#1a0c28;padding:6px}.c b{display:block}.c img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#2a1640;border-radius:6px}.c span{font-size:12px;color:#c9a8e8}.c.u{border-color:#a04ad0}</style></head><body><h1>CLUB ND</h1><p>Cada cuadro del mundo tiene un numerito. Aqui ves cuales estan libres y cuales ya tienen imagen.</p><div id="app"></div><script>const AREAS=[[1,22,"Sala principal"],[23,32,"Sala Pole"],[33,34,"Recepcion"]];fetch("frames.txt?t="+Math.floor(Date.now()/60000)).then(r=>r.text()).catch(()=>"").then(t=>{const used=new Map();for(const l of t.split("\n").slice(1)){const[a,b]=l.trim().split("\t");if(+a>=1&&+a<=34)used.set(+a,b||"1")}const app=document.getElementById("app");for(const[f,to,name]of AREAS){const h=document.createElement("h2");h.textContent=name;const g=document.createElement("div");g.className="g";for(let n=f;n<=to;n++){const u=used.has(n),c=document.createElement("div");c.className="c"+(u?" u":"");const i=document.createElement("img");i.alt="#"+n;if(u)i.src="frames/"+String(n).padStart(2,"0")+".jpg?v="+used.get(n);c.innerHTML="<b>#"+n+"</b>";c.append(i);const s=document.createElement("span");s.textContent=u?"Ocupado":"Libre";c.append(s);g.append(c)}app.append(h,g)}});</script></body></html>
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Club ND - NeoDestiny</title>
+<style>
+:root{--o:#ecc66e;--m:#c9a8e8;--p:#a04ad0;--bg:#0d0615}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--o);font-family:Georgia,serif;text-align:center}
+nav{position:sticky;top:0;z-index:5;background:#0d0615ee;border-bottom:1px solid #d6ac5466;padding:10px}nav a{color:var(--o);margin:0 12px;text-decoration:none;letter-spacing:2px;font-size:14px}
+.hero{height:70vh;min-height:380px;background:linear-gradient(#0d061500,#0d0615),url(img/sala-principal-1.jpg) center/cover;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(40px,9vw,88px);letter-spacing:8px;margin:0;text-shadow:0 0 30px var(--p)}.hero p{color:var(--m);font-size:20px;letter-spacing:3px}
+section{padding:36px 14px;max-width:1200px;margin:auto}h2{color:#d9a7ff;letter-spacing:3px}p.s{color:var(--m)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}.gal img{width:100%;border:2px solid #d6ac54;border-radius:10px;cursor:zoom-in;transition:.2s}.gal img:hover{transform:scale(1.02);box-shadow:0 0 22px var(--p)}
+.g{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.c{width:140px;border:2px solid #d6ac54;border-radius:10px;background:#1a0c28;padding:6px}.c b{display:block}.c img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#2a1640;border-radius:6px}.c span{font-size:12px;color:var(--m)}.c.u{border-color:var(--p)}
+.box{border:2px solid var(--p);border-radius:14px;background:#1a0c28;padding:22px;max-width:560px;margin:auto}button,.btn{background:var(--o);color:#1a0c28;border:0;border-radius:8px;padding:10px 18px;font-size:16px;cursor:pointer;font-family:inherit}
+#lb{display:none;position:fixed;inset:0;background:#000d;z-index:9;align-items:center;justify-content:center}#lb img{max-width:95vw;max-height:92vh;border-radius:8px}
+#gate{display:none;position:fixed;inset:0;background:var(--bg);z-index:20;flex-direction:column;align-items:center;justify-content:center}
+footer{padding:30px;color:#7d6a98;font-size:13px}
+</style></head><body>
+<div id="gate"><h1 style="font-size:44px">CLUB ND</h1><p class="s">Inicia sesi&oacute;n con Google para entrar</p><div id="gbtn"></div></div>
+<nav><a href="#fotos">FOTOS</a><a href="#cuadros">CUADROS</a><a href="#mas18">+18</a></nav>
+<div class="hero"><h1>CLUB ND</h1><p>N E O D E S T I N Y</p></div>
+<section id="fotos"><h2>EL CLUB</h2><p class="s">Sala principal, Sala Pole, Recepci&oacute;n y Privado VIP.</p><div class="gal" id="gal"></div></section>
+<section id="cuadros"><h2>CUADROS DEL MUNDO</h2><p class="s">Cada cuadro tiene un numerito. Aqu&iacute; ves cu&aacute;les est&aacute;n libres.</p><div id="app"></div></section>
+<section id="mas18"><h2>ZONA +18</h2><div class="box" id="adult"></div></section>
+<footer>Club ND &middot; NeoDestiny</footer>
+<div id="lb" onclick="this.style.display='none'"><img id="lbi"></div>
+<script>
+// ===== CONFIGURACION (rellenar con tus claves) =====
+const GOOGLE_CLIENT_ID="";   // ID de cliente de Google (consola de Google Cloud). Vacio = web abierta.
+const PAYPAL_CLIENT_ID="";   // ID de cliente de PayPal (cuenta Business). Vacio = pago desactivado.
+const PRECIO="1.00", MONEDA="EUR";
+// ===================================================
+const FOTOS=["sala-principal-1","sala-principal-2","sala-pole-1","sala-pole-2","recepcion-1","recepcion-2","privado-vip"];
+const gal=document.getElementById("gal");
+FOTOS.forEach(f=>{const i=document.createElement("img");i.src="img/"+f+".jpg";i.alt=f;i.loading="lazy";i.onclick=()=>{lbi.src=i.src;lb.style.display="flex"};gal.append(i)});
+const AREAS=[[1,22,"Sala principal"],[23,32,"Sala Pole"],[33,34,"Recepci\u00f3n"]];
+fetch("frames.txt?t="+Math.floor(Date.now()/60000)).then(r=>r.text()).catch(()=>"").then(t=>{
+const used=new Map();for(const l of t.split("\n").slice(1)){const[a,b]=l.trim().split("\t");if(+a>=1&&+a<=34)used.set(+a,b||"1")}
+for(const[f,to,name]of AREAS){const h=document.createElement("h3");h.textContent=name;h.style.color="#d9a7ff";const g=document.createElement("div");g.className="g";
+for(let n=f;n<=to;n++){const u=used.has(n),c=document.createElement("div");c.className="c"+(u?" u":"");const i=document.createElement("img");i.alt="#"+n;if(u)i.src="frames/"+String(n).padStart(2,"0")+".jpg?v="+used.get(n);
+c.innerHTML="<b>#"+n+"</b>";c.append(i);const s=document.createElement("span");s.textContent=u?"Ocupado":"Libre";c.append(s);g.append(c)}
+app.append(h,g)}});
+// ===== Acceso con Google (solo puerta visual; no protege los archivos del repositorio) =====
+function jwt(t){try{return JSON.parse(decodeURIComponent(escape(atob(t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")))))}catch(e){return null}}
+if(GOOGLE_CLIENT_ID&&!sessionStorage.nd_user){gate.style.display="flex";const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.onload=()=>{google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:r=>{const p=jwt(r.credential);if(p){sessionStorage.nd_user=p.email;gate.style.display="none"}}});google.accounts.id.renderButton(gbtn,{theme:"filled_black",size:"large",text:"signin_with"})};document.head.append(s)}
+// ===== Zona +18 =====
+const ad=document.getElementById("adult");
+function paso1(){ad.innerHTML="<p>Esta zona es solo para mayores de 18 a&ntilde;os.</p><button id='si'>Soy mayor de 18</button>";document.getElementById("si").onclick=paso2}
+function paso2(){
+ if(localStorage.nd_pagado){ad.innerHTML="<p>Acceso desbloqueado en este navegador.</p><p class='s'>(Aqu&iacute; ir&aacute; el contenido +18 del due&ntilde;o.)</p>";return}
+ if(!PAYPAL_CLIENT_ID){ad.innerHTML="<p>Acceso: "+PRECIO+" "+MONEDA+" por PayPal.</p><p class='s'>Pago pr&oacute;ximamente.</p>";return}
+ ad.innerHTML="<p>Acceso: "+PRECIO+" "+MONEDA+" (pago &uacute;nico por PayPal)</p><div id='pp'></div>";
+ const s=document.createElement("script");s.src="https://www.paypal.com/sdk/js?client-id="+PAYPAL_CLIENT_ID+"&currency="+MONEDA;
+ s.onload=()=>paypal.Buttons({createOrder:(d,a)=>a.order.create({purchase_units:[{amount:{value:PRECIO}}]}),onApprove:(d,a)=>a.order.capture().then(()=>{localStorage.nd_pagado="1";paso2()})}).render("#pp");document.head.append(s)}
+paso1();
+</script></body></html>
